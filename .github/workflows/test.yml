@@ -1,94 +1,410 @@
-# This workflow uses ServiceNow custom actions that are certified by ServiceNow.
+# 100-job workflow for exercising GitHub Get Pipeline Info pagination (DEF0973274).
+# With per_page=100 the run-jobs API returns one page; with per_page=30 it returns four.
+name: DEF0973274 per_page test (100 jobs)
 
-name: Github Sonar and Security Demo 123
-on: 
+on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
-  build:
-    name: 'Build'
+  job-001:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up JDK 11
-        uses: actions/setup-java@v3
-        with:
-          java-version: '11'
-          distribution: 'temurin'
-          cache: maven
-
-      - name: Build with Maven
-        run: mvn clean compile
-
-  sonarScan:
-    name: 'Sonar Scan'
-    needs: build
+      - run: echo "job-001"
+  job-002:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4.0.0
-
-      # Uncomment to enable ServiceNow Sonar Scan integration
-      # - name: ServiceNow DevOps Sonar Scan Results
-      #   uses: ServiceNow/servicenow-devops-sonar@dev
-      #   with:
-      #     instance-url: ${{ secrets.SN_INSTANCE_URL }}
-      #     devops-integration-token: ${{ secrets.SN_DEVOPS_TOKEN }}
-      #     tool-id: ${{ secrets.SN_ORCHESTRATION_TOOL_ID }}
-      #     context-github: ${{ toJSON(github) }}
-      #     job-name: 'Sonar Scan'
-      #     sonar-host-url: ${{ secrets.SONAR_URL }}
-      #     sonar-project-key: ${{ secrets.SONAR_PROJECT_KEY }}
-
-  wait:
-    name: 'Wait for 2 Minutes'
-    needs: sonarScan
+      - run: echo "job-002"
+  job-003:
     runs-on: ubuntu-latest
     steps:
-      - name: Sleep for 2 minutes
-        run: sleep 120
-
-  change:
-    name: 'Change Request'
-    if: always()
-    needs: sonarScan
+      - run: echo "job-003"
+  job-004:
     runs-on: ubuntu-latest
-    steps:     
-      - name: ServiceNow DevOps Change Attributes
-        uses: ServiceNow/servicenow-devops-change@v5.1.0
-        with:
-          # devops-integration-user-name: ${{ secrets.SN_DEVOPS_USER }}
-          # devops-integration-user-password: ${{ secrets.SN_DEVOPS_PASSWORD }}
-          devops-integration-token: ${{ secrets.SN_DEVOPS_TOKEN }}
-          instance-url: ${{ secrets.SN_INSTANCE_URL }}
-          tool-id: ${{ secrets.SN_ORCHESTRATION_TOOL_ID }}
-          context-github: ${{ toJSON(github) }}
-          job-name: 'Change Request'
-          change-request: >-
-            {
-              "autoCloseChange": true,
-              "attributes": {
-                "chg_model": { "name": "Normal" },
-                "short_description": "Automated Software Deployments",
-                "description": "Automated Software Deployment.",
-                "assignment_group": "a715cd759f2002002920bde8132e7018",
-                "implementation_plan": "Software update is tested and results can be found in Test Summaries Tab.",
-                "backout_plan": "When software fails in production, the previous softwafdre release will be re-deployed.",
-                "test_plan": "Testing if the software was successfully deployed."
-              }
-            }
-          interval: '100'
-          timeout: '3600'
-          changeCreationTimeOut: '1000'
-          deployment-gate: '{"environment":"prod","jobName":"Deploy"}'
-          # chg_model":"007c4001c343101035ae3f52c1d3aeb2"
-
-  deploy:
-    name: 'Deploy'
-    needs: change
-    runs-on: ubuntu-latest
-    environment: prod
     steps:
-      - name: Run deployment scripts
-        run: echo "Completed Deployment."
+      - run: echo "job-004"
+  job-005:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-005"
+  job-006:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-006"
+  job-007:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-007"
+  job-008:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-008"
+  job-009:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-009"
+  job-010:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-010"
+  job-011:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-011"
+  job-012:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-012"
+  job-013:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-013"
+  job-014:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-014"
+  job-015:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-015"
+  job-016:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-016"
+  job-017:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-017"
+  job-018:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-018"
+  job-019:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-019"
+  job-020:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-020"
+  job-021:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-021"
+  job-022:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-022"
+  job-023:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-023"
+  job-024:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-024"
+  job-025:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-025"
+  job-026:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-026"
+  job-027:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-027"
+  job-028:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-028"
+  job-029:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-029"
+  job-030:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-030"
+  job-031:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-031"
+  job-032:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-032"
+  job-033:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-033"
+  job-034:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-034"
+  job-035:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-035"
+  job-036:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-036"
+  job-037:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-037"
+  job-038:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-038"
+  job-039:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-039"
+  job-040:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-040"
+  job-041:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-041"
+  job-042:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-042"
+  job-043:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-043"
+  job-044:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-044"
+  job-045:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-045"
+  job-046:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-046"
+  job-047:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-047"
+  job-048:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-048"
+  job-049:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-049"
+  job-050:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-050"
+  job-051:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-051"
+  job-052:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-052"
+  job-053:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-053"
+  job-054:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-054"
+  job-055:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-055"
+  job-056:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-056"
+  job-057:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-057"
+  job-058:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-058"
+  job-059:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-059"
+  job-060:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-060"
+  job-061:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-061"
+  job-062:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-062"
+  job-063:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-063"
+  job-064:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-064"
+  job-065:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-065"
+  job-066:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-066"
+  job-067:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-067"
+  job-068:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-068"
+  job-069:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-069"
+  job-070:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-070"
+  job-071:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-071"
+  job-072:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-072"
+  job-073:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-073"
+  job-074:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-074"
+  job-075:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-075"
+  job-076:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-076"
+  job-077:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-077"
+  job-078:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-078"
+  job-079:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-079"
+  job-080:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-080"
+  job-081:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-081"
+  job-082:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-082"
+  job-083:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-083"
+  job-084:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-084"
+  job-085:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-085"
+  job-086:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-086"
+  job-087:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-087"
+  job-088:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-088"
+  job-089:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-089"
+  job-090:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-090"
+  job-091:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-091"
+  job-092:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-092"
+  job-093:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-093"
+  job-094:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-094"
+  job-095:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-095"
+  job-096:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-096"
+  job-097:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-097"
+  job-098:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-098"
+  job-099:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-099"
+  job-100:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "job-100"
